@@ -11,29 +11,22 @@ static const float TORUS_r = 0.4;
 static const float TILT_COS = 0.5;
 static const float TILT_SIN = 0.85;
 
-// Colors (RGB in [0, 1]).
 static const Vec3 TORUS_COLOR = {1.0, 1.0, 1.0};
 static const Vec3 SPECULAR_COLOR = {1.0, 1.0, 1.0};
 static const Vec3 BG_COLOR = {0, 0, 0};
 
-// Signed distance from p to a torus lying flat in the xz-plane.
-static float sd_torus(Vec3 p, float R, float r)
-{
+static float sd_torus(Vec3 p, float R, float r) {
     const float qx = SDL_sqrtf(p.x * p.x + p.z * p.z) - R;
     return SDL_sqrtf(qx * qx + p.y * p.y) - r;
 }
 
-// Distance from p to the nearest surface in the scene.
-static float scene(Vec3 p)
-{
+static float scene(Vec3 p) {
     const Vec3 q = v3(p.x, TILT_COS * p.y - TILT_SIN * p.z,
                       TILT_SIN * p.y + TILT_COS * p.z);
     return sd_torus(q, TORUS_R, TORUS_r);
 }
 
-// Surface normal = gradient of the distance field.
-static Vec3 scene_normal(Vec3 p)
-{
+static Vec3 scene_normal(Vec3 p) {
     const float e = 0.001f;
     return normalize(
         v3(scene(v3(p.x + e, p.y, p.z)) - scene(v3(p.x - e, p.y, p.z)),
@@ -41,8 +34,7 @@ static Vec3 scene_normal(Vec3 p)
            scene(v3(p.x, p.y, p.z + e)) - scene(v3(p.x, p.y, p.z - e))));
 }
 
-Color shader(float x, float y)
-{
+Color shader(float x, float y) {
     const float px = x * 2.0f - 1.0f;
     const float py = 1.0f - y * 2.0f;
 

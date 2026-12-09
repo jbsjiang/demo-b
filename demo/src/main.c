@@ -8,8 +8,7 @@
 
 static Color pixels[WINDOW_WIDTH * WINDOW_HEIGHT];
 
-int main(void)
-{
+int main(void) {
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_Log("SDL_Init failed: %s", SDL_GetError());
         return 1;
