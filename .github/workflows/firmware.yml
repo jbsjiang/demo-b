@@ -1,0 +1,75 @@
+name: Firmware CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - firmware/**
+      - .github/workflows/firmware.yml
+  pull_request:
+    paths:
+      - firmware/**
+      - .github/workflows/firmware.yml
+
+concurrency:
+  group: firmware-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  format:
+    name: Check formatting
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: firmware
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install clang-format
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-format
+
+      - name: Run format check
+        run: make format-check
+
+  build:
+    name: Build firmware
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: firmware
+    env:
+      PICO_SDK_PATH: ${{ github.workspace }}/pico-sdk
+      PICO_SDK_VERSION: "2.3.1"
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake gcc-arm-none-eabi
+
+      - name: Cache Pico SDK
+        uses: actions/cache@v5
+        with:
+          path: ${{ env.PICO_SDK_PATH }}
+          key: pico-sdk-${{ env.PICO_SDK_VERSION }}
+
+      - name: Fetch Pico SDK
+        run: |
+          if [ ! -d "$PICO_SDK_PATH/.git" ]; then
+            git clone --depth 1 --branch "$PICO_SDK_VERSION" \
+              --recurse-submodules --shallow-submodules \
+              https://github.com/raspberrypi/pico-sdk.git "$PICO_SDK_PATH"
+          fi
+
+      - name: Build
+        run: make build
+
+      - name: Upload firmware artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: demo_b-firmware
+          path: firmware/build/src/demo_b.uf2
+          if-no-files-found: error
