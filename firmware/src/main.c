@@ -3,8 +3,7 @@
 
 #include "app.h"
 
-int main(void)
-{
+int main(void) {
     stdio_init_all();
 
     app_init();
