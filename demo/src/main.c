@@ -48,8 +48,9 @@ int main(void)
 
         for (int y = 0; y < WINDOW_HEIGHT; y++) {
             for (int x = 0; x < WINDOW_WIDTH; x++) {
-                pixels[y * WINDOW_WIDTH + x] =
-                    shader(x, y, WINDOW_WIDTH, WINDOW_HEIGHT);
+                const float u = (x + 0.5f) / WINDOW_WIDTH;
+                const float v = (y + 0.5f) / WINDOW_HEIGHT;
+                pixels[y * WINDOW_WIDTH + x] = shader(u, v);
             }
         }
 

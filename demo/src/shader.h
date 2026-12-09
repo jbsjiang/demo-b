@@ -11,6 +11,7 @@ typedef struct {
 } Color;
 
 // fragment shader
-Color shader(int x, int y, int width, int height);
+// x, y: normalized screen coords [0, 1]
+Color shader(float x, float y);
 
 #endif
