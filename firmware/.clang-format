@@ -1,5 +1,5 @@
 BasedOnStyle: LLVM
-BreakBeforeBraces: Stroustrup
+BreakBeforeBraces: Attach
 IndentWidth: 4
 TabWidth: 4
 UseTab: Never

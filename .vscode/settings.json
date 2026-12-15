@@ -9,7 +9,6 @@
         "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
     ],
     "clangd.arguments": [
-        "--compile-commands-dir=${workspaceFolder}/firmware/build",
         "--background-index",
         "--clang-tidy"
     ],

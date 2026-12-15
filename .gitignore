@@ -1,1 +1,5 @@
 firmware/build
+demo/build
+
+# clangd index
+.cache/
